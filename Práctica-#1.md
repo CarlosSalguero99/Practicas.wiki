@@ -51,8 +51,7 @@ Así es, al principio se ingresaban los números en el puerto B pero no se mostr
 Menciona algún otro problema presentado y la forma de solucionarlo.
 Así mismo no mostraba el símbolo cuando la suma excedía los bit posibles, pero posteriormente agregármos otro apartado el cual nos muestra - cuando se exceden los bits.
 
-```;Example of how to handle the password of PBL1
-;the programmed sequence is RD1, RD0, RD3 and RD2
+```
 ;*******Header Files***********
 list	    p=18f4550        ; list directive to define processor
 #include    "p18f4550.inc"
@@ -128,7 +127,7 @@ list	    p=18f4550        ; list directive to define processor
 
 
 ;*****Variables Definition************
-;these four GPRs will hold four readings of the port with the four buttons
+
 BUTTON_1		EQU	0x00
 BUTTON_2		EQU	0x01
 RESULT			EQU	0x02
@@ -141,10 +140,7 @@ CONSTANT		MASKB = b'11110000'
 			ORG     0x000             	;reset vector
   			GOTO    MAIN              	;go to the main routine
 
-INITIALIZE:
-			;as an example PORTD has the four buttons attached
-			;BOTONES
-			BSF	TRISB, 0
+INITIALIZE:		BSF	TRISB, 0
 			BSF	TRISB, 1
 			BSF	TRISB, 2
 			BSF	TRISB, 3
@@ -165,32 +161,46 @@ INITIALIZE:
 			MOVLW	0x0F
 			MOVWF	ADCON1
 			
-			BSF     PORTB, 0
-			
+	
 			RETURN				
 
 MAIN:
 			CALL 	INITIALIZE
 
+LOOP:			CALL	SUM
 		
 SUM:
 
-			RRNCF	PORTB, 0   ;ROTAR EL PORTB
-			MOVWF	TEMP, 0	   ;COPIAR A TEMP
+			
+			MOVF	PORTB,0
+			MOVWF	TEMP	   ;COPIAR A TEMP
 			ANDLW	MASKA	   ;MASCARA PARA PRIMER NUMERO
 			MOVWF	BUTTON_1   ;ALMACENAR EN BUTTON_1
+			
 			MOVF	TEMP,0	   ;MOVER TEMP A WREG
 			ANDLW	MASKB	   ;MASK PARA 2ND NUMBER
 			MOVWF	BUTTON_2   ;MOVER A BUTTON_2
-			ADDWF	BUTTON_1,0 ;SUMAR BUTTON_1 A BUTTON_2
-			MOVF	RESULT	   ;GUARDAR EN RESULT
+			SWAPF	BUTTON_2,0
 			
+
+			
+			ADDWF	BUTTON_1,0 ;SUMAR BUTTON_1 A BUTTON_2
+			MOVWF	RESULT	   ;GUARDAR EN RESULT
+			;ANDLW	MASKA
 			 
 			CALL	TABLE	   ;LLAMAR A TABLE
-			BTFSC	C,0	   ; SI HAY CARRY
-			MOVLW   0x01
 			MOVWF	PORTD	   ;MOVER WREG A PORTD
+			GOTO    LOOP
+
+OVERFLOW:		
+			MOVLW	0x01
+			MOVWF	PORTD
+			GOTO	LOOP
+						
+			
 TABLE:
+			BTFSC   WREG,4
+			GOTO	OVERFLOW
 			ADDWF	PCL, 1
 			RETLW	0x3F	    ;0
 			RETLW	0x06	    ;1
@@ -207,11 +217,8 @@ TABLE:
 			RETLW	0x4E	    ;12
 			RETLW	0x3D	    ;13
 			RETLW	0x4F	    ;14
-			RETLW	0x47	    ;15			
-
+			RETLW	0x47	    ;15		
 			
+
 			
 			END                       	;end of the main program
-
-
-
