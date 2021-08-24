@@ -7,6 +7,9 @@
 ## Objetivo:
 Implementaremos un  sistema  basado  en  microcontrolador,  el  cual  permitirá  decodificar  un ́número de 8 bits que ser ́a mostrado de manera gráfica en un display de 7 segmentos.
 
+### Video de la simulación
+
+
 ### Materiales
 * Protoboard
 
