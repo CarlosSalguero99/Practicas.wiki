@@ -9,6 +9,7 @@ Implementaremos un  sistema  basado  en  microcontrolador,  el  cual  permitirá
 
 ### Video de la simulación
 
+[Simulación](https://youtu.be/YqRZe6dzxMs)
 
 ### Materiales
 * Protoboard
