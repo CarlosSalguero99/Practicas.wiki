@@ -36,6 +36,11 @@ Implementaremos un  sistema  basado  en  microcontrolador,  el  cual  permitirá
 5.  El programa deber ́a permitir la entrada de dos números de 4 bits en hexadecimal (0-F) mediante los push buttoms.
 6.   Se  deber ́a  realizar  la  suma  de  los  números  y  mostrar  el  resultado  en  el  display  de  7  segmentos  en hexadecimal.
 7.   Deber ́as  ajustar  el  valor  máximo  que  se  pueda  mostrar.   Te  dar ́as  cuenta  que  la  suma  de  estos  dos números en algún momento excede el valor de “F”, por lo que deber ́as mostrar un símbolo elegido por ti, que indique que el valor resultante esta fuera del rango.
+
+### Diagrama de Circuito Eléctrico
+
+![](blob:https://web.whatsapp.com/9c4d64d8-91ab-4544-be8c-26b2f1e7d632)
+
 ### Preguntas
 ¿Se presentó algún problema al usar sólo 4 pines del puerto para leer cada uno de los números?  De ser así ¿Cómo lo solucionaste?
 Así es, al principio se ingresaban los números en el puerto B pero no se mostraban en el display de 7 segmentos
