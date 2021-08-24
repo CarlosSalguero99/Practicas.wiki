@@ -39,7 +39,7 @@ Implementaremos un  sistema  basado  en  microcontrolador,  el  cual  permitirá
 
 ### Diagrama de Circuito Eléctrico
 
-![](https://drive.google.com/file/d/1z9TOFt50PQyVx35zuo8H7BE2Jj4gUxfl/view?usp=sharing)
+[Diagrama](https://drive.google.com/file/d/1z9TOFt50PQyVx35zuo8H7BE2Jj4gUxfl/view?usp=sharing)
 
 ### Preguntas
 ¿Se presentó algún problema al usar sólo 4 pines del puerto para leer cada uno de los números?  De ser así ¿Cómo lo solucionaste?
