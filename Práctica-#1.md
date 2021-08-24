@@ -9,6 +9,7 @@ Implementaremos un  sistema  basado  en  microcontrolador,  el  cual  permitirá
 
 ### Materiales
 * Protoboard
+![](https://cdn.shopify.com/s/files/1/1040/8806/products/photo_OS-00008_Proto_Grande_Blanca_10_512x512.png?v=1600808942)
 * PIC18F4550
 * 4 Push buttom
 * Display de 7 segmentos
