@@ -37,15 +37,19 @@ Implementaremos un  sistema  basado  en  microcontrolador,  el  cual  permitirá
 6.   Se  deber ́a  realizar  la  suma  de  los  números  y  mostrar  el  resultado  en  el  display  de  7  segmentos  en hexadecimal.
 7.   Deber ́as  ajustar  el  valor  máximo  que  se  pueda  mostrar.   Te  dar ́as  cuenta  que  la  suma  de  estos  dos números en algún momento excede el valor de “F”, por lo que deber ́as mostrar un símbolo elegido por ti, que indique que el valor resultante esta fuera del rango.
 
+### Funcionamiento
+El funcionamiento de este programa es simple, tenemos todo el puerto B que son ocho bits, lo dividimos para poder ingresar dos números y posteriormente la suma de estos estará desplegada en el display de 7 segmentos. Si la suma supera al numero de bits que se pueden representar en el display de 7 segmentos en hexadecimal, se mostrara en el display el siguiente símbolo "-"
+
 ### Diagrama de Circuito Eléctrico
 
 [Diagrama](https://drive.google.com/file/d/1z9TOFt50PQyVx35zuo8H7BE2Jj4gUxfl/view?usp=sharing)
 
 ### Preguntas
 ¿Se presentó algún problema al usar sólo 4 pines del puerto para leer cada uno de los números?  De ser así ¿Cómo lo solucionaste?
-Así es, al principio se ingresaban los números en el puerto B pero no se mostraban en el display de 7 segmentos
+Así es, al principio se ingresaban los números en el puerto B pero no se mostraban en el display de 7 segmentos por lo que tuvimos que revisar el código nuevamente y encontramos un error el cual ya corregimos. 
 
 Menciona algún otro problema presentado y la forma de solucionarlo.
+Así mismo no mostraba el símbolo cuando la suma excedía los bit posibles, pero posteriormente agregármos otro apartado el cual nos muestra - cuando se exceden los bits.
 
 ```;Example of how to handle the password of PBL1
 ;the programmed sequence is RD1, RD0, RD3 and RD2
