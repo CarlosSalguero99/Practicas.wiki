@@ -1,4 +1,4 @@
-# Practica #1
+# Contador con velocidad variable
 ## Integrantes:
 * Carlos Jesús Salguero Rosales
 * Jorge Martínez Hernández
