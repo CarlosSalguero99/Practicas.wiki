@@ -32,6 +32,21 @@ Familiarizarse con el uso y programación de "delays" para generar retrasos en l
 
 ![](https://uelectronics.com/wp-content/uploads/2017/08/Leds-5-mm-difuso-V1.jpg)
 
+### Desarrollo
+
+1. El sistema contara con 5 velocidades. Las cuales son 10-5-1-0.5-0.1 segundos.
+1. Para realizar esto utilizaremos la función NOP (No Operation) y las instrucciones DECFSZ e INCFSZ. Cada instrucción utiliza 4 ciclos de reloj por lo que si utilizamos un cristal de 4MHz cada instrucción NOP tardara 1 microsegundo.
+1. El conteo de cada conteo es de 9 a 0 y será mostrado en el display de 7 segmentos.
+1. Se utilizarán los 5 pines para indicar mediante leds las 5 posibles velocidades.
+1. Se utilizarán los 2 push-buttoms para aumentar o disminuir la velocidad de cada ciclo.
+
+## Funciones Implementadas
+### Nop
+
+### DECFSZ
+
+### INCFSZ
+
 ### Preguntas y resultados1.  
 ¿Generaste los retrasos de forma individual?¿Qué harías si tuvieras que hacer 100 diferentes retrasos?
 
