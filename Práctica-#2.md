@@ -42,15 +42,21 @@ Familiarizarse con el uso y programación de "delays" para generar retrasos en l
 
 ## Funciones Implementadas
 ### Nop
+Es una instrucción que se utiliza en lenguaje ensamblador que no hace nada.
 
 ### DECFSZ
+Se decrementa en una unidad lo que se encuentra en el contenido "f" y se almacena el resultado en W si d es 0 y si d es 1 se almacena en el registro "f"
 
 ### INCFSZ
+Se incrementa en una unidad lo que se encuentra en el contenido "f" y se almacena el resultado en W si d es 0 y si d es 1 se almacena en el registro "f"
 
 ### Preguntas y resultados1.  
 ¿Generaste los retrasos de forma individual?¿Qué harías si tuvieras que hacer 100 diferentes retrasos?
+Así es, se genero los retrasos de manera individual aunque creemos que podría haber una manera de que se hiciera una especie de if en lenguaje ensamblador que confinado con la instrucción NOP podría ahórranos más código.
 
 Menciona algún otro problema presentado y la forma de solucionarlo
+Un problema que se presento fue en el momento de hacer los cambios de velocidades, ya que estaba programado para que esperara a que terminara la secuencia y no se podía interrumpir antes de que acabe.
+Otro problema presentado fue el de encender el led a la misma velocidad registrada.
 
 ## Código
 ```
