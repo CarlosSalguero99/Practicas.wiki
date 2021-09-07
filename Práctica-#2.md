@@ -52,7 +52,7 @@ Se incrementa en una unidad lo que se encuentra en el contenido "f" y se almacen
 
 ## Evidencia
 [Diagrama](https://drive.google.com/file/d/1M7n6SdJF3LGGwUGLj5eRSPQvp2e29e2p/view?usp=sharing)
-
+[Video](https://youtu.be/a76YWmsbqfY)
 
 ### Preguntas y resultados.  
 ¿Generaste los retrasos de forma individual?¿Qué harías si tuvieras que hacer 100 diferentes retrasos?
