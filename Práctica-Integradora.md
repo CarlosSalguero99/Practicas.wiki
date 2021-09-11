@@ -1,8 +1,8 @@
 # Práctica Integradora 1
 ## Integrantes:
-* Carlos Jesús Salguero Rosales
 * Jorge Martínez Hernández
 * Laura Patricia Carrasco Molina
+* Carlos Jesús Salguero Rosales
 ## Objetivo
 Evaluar los conocimientos adquiridos en las 2 prácticas previas
 ### Diagrama y simulación
@@ -30,4 +30,14 @@ Evaluar los conocimientos adquiridos en las 2 prácticas previas
 ### Descripción del funcionamiento
 Con los conocimientos previamente adquiridos en las prácticas #1 y #2, desarrollaremos un temporizados de hasta tres minutos(para eso nos servirán los tres display de 7 segmentos, 1 para los minutos y los otros dos para los segundos). Dicho sistema tendrá tres botones los cuales nos servirán para activar cada una de las funciones. La primera es para iniciar el temporizador, la segunda para reiniciar la cuenta de este mismo y el tercer botón nos servirá para precargar un valor de inicio en el conteo.
 
-### 
+### Funcionamiento
+El conteo iniciara en 3 minutos y hasta que no se presione el botón de iniciar o establecer no iniciara a contar. En caso de presionar el de iniciar el conteo, inicia y rectificara si se presiona algún botón(estos botones pueden ser el de pausa o volver a iniciar) y así hasta que acabe el conteo. En el caso de presionar el botón establecer va a ir cambiando en cuenta regresiva hasta que le presionemos el botón iniciar. Una ves iniciado se puede pausar o volver a empezar el conteo.
+
+### Preguntas
+1. ¿Cómo garantizas que los retardos son de aproximadamente 1 segundo?
+Lo comprobamos con un temporizador normal para ir comparando los resultados, así mismo realizamos las simulaciones correspondientes.
+
+1. Presenta el diagrama de flujo del programa desarrollado
+
+## Código
+`
