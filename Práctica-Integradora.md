@@ -7,7 +7,9 @@
 Evaluar los conocimientos adquiridos en las 2 prácticas previas
 ### Diagrama y simulación
 
+[Diagrama](https://drive.google.com/file/d/1kruK2wVlHpUg5EaxOpuLP0iXiFqKH9xK/view?usp=sharing)
 
+[Simulación](https://youtu.be/2Mx19hQBNYw)
 
 ### Materiales
 * Protoboard
@@ -42,7 +44,8 @@ Lo comprobamos con un temporizador normal para ir comparando los resultados, as�
 [Diagrama de flujo](https://drive.google.com/file/d/1EnHOBnSToD3jp9r7Nb9gdD3YRkiY9fYA/view?usp=sharing)
 
 ## Código
-```;*******Header Files***********
+```
+;*******Header Files***********
 list	    p=18f4550        ; list directive to define processor
 #include    "p18f4550.inc"
 
@@ -126,6 +129,11 @@ DELAY			EQU	0x04
 R2			EQU	0x05
 R1			EQU	0x06
 MINS_VAL		EQU     0x07
+PREVAL1			EQU	0x08
+DIEZ			EQU	0x09
+SEIS			EQU	0x0A
+PREVAL2 		EQU	0x0B
+PREVAL3 		EQU	0x0C
 ; 
 
 CONSTANT		MASKA = b'00001111'
@@ -188,10 +196,171 @@ LOOP:			CALL	START
 
 		
 START:
+			MOVLW	0x3F	    ;INICIAR TIMER EN 3:00
+			MOVWF	PORTB
+			
+			MOVLW	0x3F
+			MOVWF	PORTD
+			
+			MOVLW	0x4F
+			MOVWF	PORTA
+			
+			
 			BTFSC	PORTC, 0   ;WAIT FOR START
-			CALL	TIMER
-			CALL	PAUSE
+			GOTO	START_TIMER
+			
+			MOVLW	0x16
+			MOVWF	PREVAL1
+			
+			MOVLW	0x0E
+			MOVWF	PREVAL2
+			
+			MOVLW	0x06
+			MOVWF	PREVAL3
+			
+			BTFSC	PORTC, 2    ;PRECHARGE
+			GOTO	PRECHARGE
+			
+			CALL	PAUSE	    ;DELAY
 			GOTO	LOOP
+START_TIMER:
+			
+			
+			;INICIALIZAR VALORES DE SPEED Y DISPLAYS
+			MOVLW	0x06	    ;SET SPEED AT 1 SE
+			MOVWF	SPEED
+			
+			MOVLW	0x06	    ;INITIALIZE MINS AT 3
+			MOVWF   MINS_VAL
+			
+			MOVLW	0x0C	    ;INITIALIZE DECS AT 6
+			MOVWF	DECS
+			
+			MOVLW	0x03	    ;REPETIR 3 VECES
+			MOVWF	MINS_LOOP
+			
+			GOTO	TIMER
+			
+			
+PRECHARGE:		
+			BTFSC	PORTC,  2	    ;CHANGE DISPLAY
+			CALL	SET_VALUE
+			
+			BTFSC	PORTC, 0	    ;START TIMER AT DESIRED TIME
+			GOTO	START_PRECHARGE
+			
+			CALL	PAUSE		    ;DELAY
+			GOTO    PRECHARGE	    ;LOOP
+    
+SET_VALUE:		
+			MOVLW	0x02		    ;RESTAR UN NUMERO
+			SUBWF	PREVAL1
+			MOVF	PREVAL1,0
+					
+			CALL	CHANGE_SECS_PRE	    ;IMPRIMIR SECS
+PD1:			MOVWF	PORTB
+			
+			
+			
+			
+			RETURN
+			
+CHANGE_SECS_PRE:		
+			ADDWF   PCL,1
+			CALL	RESET_SECS
+			RETLW   0x06    ;1
+			RETLW   0x5B    ;2
+			RETLW   0x4F    ;3
+			RETLW   0x66    ;4
+			RETLW   0x6D    ;5
+			RETLW   0x7D    ;6
+			RETLW	0x07	;7
+			RETLW	0x7F	;8
+			CALL	CHANGE_DECS_PRE	;9 CAMBIAR DECENAS
+			RETLW	0x67
+			
+RESET_SECS:		MOVLW	0x16
+			MOVWF	PREVAL1
+			MOVLW	0x3F
+			GOTO	PD1
+
+
+CHANGE_DECS_PRE:	
+			;MOVWF	0x67	    ;PRINT 9
+			;MOVWF	PORTB
+			
+			MOVLW	0x02	    ;RESTAR A DECENAS
+			SUBWF	PREVAL2
+			MOVF	PREVAL2,0
+			
+			CALL	PRINT_DECS  ;PRINT DECENAS
+PD2:			MOVWF	PORTD
+			
+			RETURN
+
+PRINT_DECS:		ADDWF   PCL,1
+			GOTO	RESET_DECS
+			RETLW   0x06    ;1
+			RETLW   0x5B    ;2
+			RETLW   0x4F    ;3
+			RETLW   0x66    ;4
+			CALL	CHANGE_MINS_PRE    ;5
+			RETLW	0x6D
+			
+RESET_DECS:		MOVLW	0x0E
+			MOVWF	PREVAL2
+			MOVLW	0x3F
+			GOTO	PD2
+
+CHANGE_MINS_PRE:	
+			;MOVLW	0x6D
+			;MOVWF	PORTD
+			
+			MOVLW	0x02	    ;RESTAR A DECENAS
+			SUBWF	PREVAL3
+			MOVF	PREVAL3,0
+			
+			CALL    PRINT_MINS
+			MOVWF	PORTA
+			
+			RETURN
+    
+PRINT_MINS:	        ADDWF   PCL,1
+			RETLW   0x3F
+			RETLW   0x06    ;1
+			RETLW   0x5B    ;2
+			RETLW   0x4F    ;3
+
+START_PRECHARGE:	MOVLW	0x06	    ;SET SPEED AT 1 SE
+			MOVWF	SPEED
+			
+			MOVLW	0x06	    ;INITIALIZE MINS AT 3
+			MOVWF   MINS_VAL
+			
+			MOVLW	0x0A	    ;INITIALIZE DECS AT 6
+			MOVWF	DECS
+			
+			MOVLW	0x03	    ;REPETIR 3 VECES
+			MOVWF	MINS_LOOP
+			
+			MOVLW	0x06
+			ADDWF	PREVAL1
+			MOVF	PREVAL1,0
+			GOTO	CHOOSE_START
+			
+CHOOSE_START:		ADDWF	PCL,1
+			GOTO	CERO
+			GOTO	UNO
+			GOTO	DOS
+			GOTO	TRES
+			GOTO	CUATRO
+			GOTO	CINCO
+			GOTO	SIX
+			GOTO	SIETE
+			GOTO	OCHO
+			GOTO	NUEVE
+			
+			
 
 BUTTONS:		BTFSC	PORTC,1
 			GOTO	STOP
@@ -225,7 +394,7 @@ RETARDO3:
 			MOVLW	0x50  ;80
 			MOVWF	R2
 RETARDO2:			
-			MOVLW	0xFA  ;250
+			MOVLW	0xC8  ;250
 			MOVWF	R1
 RETARDO:		
 			NOP
@@ -241,73 +410,33 @@ RETARDO:
 			
 			RETURN
 			
-TIMER:
-			MOVLW	0x03	    ;REPETIR 3 VECES
-			MOVWF	MINS_LOOP
+			
 
-MINUTES:		MOVLW	0x06	    ;REPETIR 6 VECES
+TIMER:			MOVLW	0x06	    ;REPETIR 6 VECES
 			MOVWF	DECS_LOOP   
+			;;BAJAR MINS;;
+			
+			MOVLW	0x02
+			SUBWF	MINS_VAL,0    ;SUMAR A MINS
+			MOVWF	MINS_VAL
+			
+			CALL	CHANGE_MINS ;CHANGE MINS
+			
+			MOVWF	PORTA	    ;CARGAR MINS EN DISPLAY
+			
+			;;BAJAR MINS;;
 			
 SECS:			
 			
-			MOVLW	0x06	    ;Set speed at 1 sec
-			MOVWF	SPEED
 			
 			MOVLW	0x3F	    ;0
 			MOVWF	PORTB
 			
 			CALL	PAUSE
 			
-			MOVLW	0x06	    ;1
-			MOVWF	PORTB
-			
-			CALL	PAUSE
-			
-			MOVLW	0x5B	    ;2
-			MOVWF	PORTB
-			
-			CALL	PAUSE
-			
-			MOVLW	0x4F	    ;3
-			MOVWF	PORTB
-			
-			CALL	PAUSE
-			
-			MOVLW	0x66	    ;4
-			MOVWF	PORTB
-			
-			CALL	PAUSE
-			
-			MOVLW	0x6D	    ;5
-			MOVWF	PORTB
-			
-			CALL	PAUSE
-			
-			MOVLW	0x7D	    ;6
-			MOVWF	PORTB
-			
-			CALL	PAUSE
-			
-			MOVLW	0x07	    ;7
-			MOVWF	PORTB
-			
-			CALL	PAUSE
-			
-			MOVLW	0x7F	    ;8
-			MOVWF	PORTB
-			
-			CALL	PAUSE
-			
-			MOVLW	0x67	    ;9
-			MOVWF	PORTB
-			
-			CALL	PAUSE
-			
-			MOVLW	0x3F	    ;0
-			MOVWF	PORTB
-			
+			;BAJAR DECS;;
 			MOVLW	0x02	    ;sumar a DECS
-			ADDWF	DECS,0
+			SUBWF	DECS,0
 			MOVWF	DECS
 			
 			
@@ -315,33 +444,78 @@ SECS:
 			
 			MOVWF	PORTD	    ;CARGAR DECS EN 2DO DISPLAY
 			
+			;;BAJAR DECS;;
+			
+NUEVE:			MOVLW	0x67	    ;1
+			MOVWF	PORTB
+			
+			CALL	PAUSE
+			
+OCHO:			MOVLW	0x7F	    ;2
+			MOVWF	PORTB
+			
+			CALL	PAUSE
+			
+SIETE:			MOVLW	0x07	    ;3
+			MOVWF	PORTB
+			
+			CALL	PAUSE
+			
+SIX:			MOVLW	0x7D	    ;4
+			MOVWF	PORTB
+			
+			CALL	PAUSE
+			
+CINCO:			MOVLW	0x6D	    ;5
+			MOVWF	PORTB
+			
+			CALL	PAUSE
+			
+CUATRO:			MOVLW	0x66
+			MOVWF	PORTB
+			
+			CALL	PAUSE
+			
+TRES:			MOVLW	0x4F	    ;7
+			MOVWF	PORTB
+			
+			CALL	PAUSE
+			
+DOS:			MOVLW	0x5B	    ;8
+			MOVWF	PORTB
+			
+			CALL	PAUSE
+			
+UNO:			MOVLW	0x06	    ;9
+			MOVWF	PORTB
+			
+			CALL	PAUSE
+			
+CERO:			MOVLW	0x3F	    ;0
+			MOVWF	PORTB
+			
+			
 			DECFSZ	DECS_LOOP   
 			GOTO	SECS	    ;IMPRIMIR DE 0 A 59
 			
-			MOVLW	0x0	    ;RESETEAR DECS
+			MOVLW	0x0C	    ;RESETEAR DECS
 			MOVWF	DECS
 			
-			MOVLW	0x02
-			ADDWF	MINS_VAL,0    ;SUMAR A MINS
-			MOVWF	MINS_VAL
-			
-			CALL	CHANGE_MINS ;CHANGE MINS
-			
-			MOVWF	PORTA	    ;CARGAR MINS EN DISPLAY
 			
 			DECFSZ	MINS_LOOP
-			GOTO	MINUTES
+			GOTO	TIMER
 			
-			MOVLW	0x0
+			MOVLW	0x06
 			MOVWF	MINS_VAL    ;RESETEAR MINS
 			
 			
-			
-			GOTO	TIMER	    
+			MOVLW	0x02
+			MOVWF	SPEED
+			GOTO	LOOP	    
 
 CHANGE_DECS:		
 		    ADDWF   PCL,1
-		    RETURN
+		    RETLW   0x3F
 		    RETLW   0x06    ;1
 		    RETLW   0x5B    ;2
 		    RETLW   0x4F    ;3
@@ -351,20 +525,12 @@ CHANGE_DECS:
 		    
 CHANGE_MINS:		
 		    ADDWF   PCL,1
-		    RETURN
+		    RETLW   0x3F
 		    RETLW   0x06    ;1
 		    RETLW   0x5B    ;2
 		    RETLW   0x4F  
 		    
-UNO:		    
-		    
-
-DOS:
-
-    
-TRES:
-			
-			
+		
 			
 				
 			
