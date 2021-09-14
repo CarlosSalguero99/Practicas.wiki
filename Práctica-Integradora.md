@@ -7,7 +7,7 @@
 Evaluar los conocimientos adquiridos en las 2 prácticas previas
 ### Diagrama y simulación
 
-[Diagrama](https://drive.google.com/file/d/1kruK2wVlHpUg5EaxOpuLP0iXiFqKH9xK/view?usp=sharing)
+[Diagrama](https://drive.google.com/file/d/1Q0w4olR9YKxdxfkmeu2M63purnFKwAOV/view?usp=sharing)
 
 [Simulación](https://youtu.be/2Mx19hQBNYw)
 
