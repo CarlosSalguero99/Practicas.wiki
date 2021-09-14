@@ -42,7 +42,7 @@ Lo comprobamos con un temporizador normal para ir comparando los resultados, as√
 [Diagrama de flujo](https://drive.google.com/file/d/1EnHOBnSToD3jp9r7Nb9gdD3YRkiY9fYA/view?usp=sharing)
 
 ## C√≥digo
-`;*******Header Files***********
+```;*******Header Files***********
 list	    p=18f4550        ; list directive to define processor
 #include    "p18f4550.inc"
 
