@@ -1,4 +1,4 @@
-# Práctica Integradora 1
+# Práctica 5
 ## Integrantes:
 * Jorge Martínez Hernández
 * Laura Patricia Carrasco Molina
