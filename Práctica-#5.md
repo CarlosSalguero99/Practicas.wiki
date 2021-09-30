@@ -4,7 +4,7 @@
 * Laura Patricia Carrasco Molina
 * Carlos Jesús Salguero Rosales
 ## Objetivo
-Evaluar los conocimientos adquiridos en las 2 prácticas previas
+Hacer  uso  de  puertos,  interrupciones  y  timers  para  el  desarrollo  de  aplicaciones  de  mayor  complejidaddonde los tiempos de respuesta son cruciales.
 ### Diagrama y simulación
 
 [Diagrama](https://drive.google.com/file/d/1Q0w4olR9YKxdxfkmeu2M63purnFKwAOV/view?usp=sharing)
@@ -25,9 +25,6 @@ Evaluar los conocimientos adquiridos en las 2 prácticas previas
 ![](https://tresdprinttech.com/874-thickbox_default/display-1-digito-7-segmentos-catodo-comun.jpg)
 
 
-* 3 push buttom
-
-![](https://cosasdeingenieria.com/mystore/item/243/bb/paquete-de-5-mini-push-button-switch)
 
 ### Descripción del funcionamiento
 Con los conocimientos previamente adquiridos en las prácticas #1 y #2, desarrollaremos un temporizados de hasta tres minutos(para eso nos servirán los tres display de 7 segmentos, 1 para los minutos y los otros dos para los segundos). Dicho sistema tendrá tres botones los cuales nos servirán para activar cada una de las funciones. La primera es para iniciar el temporizador, la segunda para reiniciar la cuenta de este mismo y el tercer botón nos servirá para precargar un valor de inicio en el conteo.
