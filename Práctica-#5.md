@@ -7,7 +7,7 @@
 Hacer  uso  de  puertos,  interrupciones  y  timers  para  el  desarrollo  de  aplicaciones  de  mayor  complejidaddonde los tiempos de respuesta son cruciales.
 ### Diagrama y simulación
 
-[Diagrama](https://drive.google.com/file/d/1IwKdSfpCIfNHotAnFHH-w8QhFJtFbx7R/view?usp=sharing)
+![Diagrama](https://drive.google.com/file/d/19xHXhxkkhi3TQ69VvU-kpazwqlUcKe7B/view?usp=sharing)
 
 ### Materiales
 * Protoboard
