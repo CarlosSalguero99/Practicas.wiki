@@ -9,6 +9,8 @@ Hacer  uso  de  puertos,  interrupciones  y  timers  para  el  desarrollo  de  a
 
 ![Diagrama](https://drive.google.com/file/d/19xHXhxkkhi3TQ69VvU-kpazwqlUcKe7B/view?usp=sharing)
 
+[Simulación](https://youtu.be/mpUndrMt_W8)
+
 ### Materiales
 * Protoboard
 
