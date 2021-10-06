@@ -31,6 +31,7 @@ Por medio de uso de los puertos y los interruptores se implementará un programa
 Se implementara un sistema el por medio de microcontrolador con el compilador XCS. El sistema nos permitirá instrumentar una bocina o audífonos alámbricos para poder reproducir 3 melodías por medio de este.
 
 Material de ayuda
+
 ![](https://forjamusical.com/wp-content/uploads/frecuencias-notas-2.jpg)
 
 ### Funcionamiento
