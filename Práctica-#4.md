@@ -23,12 +23,15 @@ Por medio de uso de los puertos y los interruptores se implementará un programa
 
 ![](https://cosasdeingenieria.com/mystore/item/243/bb/paquete-de-5-mini-push-button-switch)
 
-*Bocina
+* Bocina
 
 ![](https://img.clasf.mx/2019/08/16/Buzzer-Buzer-Zumbador-Activo-5v-Sonido-Constante-Arduino-Pic-20190816024231.6096860015.jpg)
 
 ### Descripción del funcionamiento
 Se implementara un sistema el por medio de microcontrolador con el compilador XCS. El sistema nos permitirá instrumentar una bocina o audífonos alámbricos para poder reproducir 3 melodías por medio de este.
+
+Material de ayuda
+![](https://forjamusical.com/wp-content/uploads/frecuencias-notas-2.jpg)
 
 ### Funcionamiento
 1. (Previo al funcionamiento) El programador deberá ingresar las melodías con sus respectivas notas y dichas notas deberán ser ingresadas con sus respectivas frecuencias.
