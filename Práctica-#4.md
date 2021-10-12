@@ -8,6 +8,7 @@ Por medio de uso de los puertos y los interruptores se implementará un programa
 
 ### Diagrama y simulación
 
+[Simulación](https://youtu.be/gmbUW-twnEU)
 
 
 ### Materiales
