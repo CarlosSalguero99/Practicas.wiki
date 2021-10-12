@@ -49,7 +49,7 @@ Material de ayuda
 Un problema que se presento fue la reproducción del audio por medio de una bocina, la cual se descarto ya que utiliza demasiada corriente y pudo dañar el microcontrolador. Otra solución podría ser utilizar un amplificador.
 
 ## Código
-/*
+```/*
  * File:   main.
  * Author: laura
  *
