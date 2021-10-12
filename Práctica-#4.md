@@ -49,7 +49,8 @@ Material de ayuda
 Un problema que se presento fue la reproducción del audio por medio de una bocina, la cual se descarto ya que utiliza demasiada corriente y pudo dañar el microcontrolador. Otra solución podría ser utilizar un amplificador.
 
 ## Código
-``` * File:   main.
+/*
+ * File:   main.
  * Author: laura
  *
  * Created on 6 de octubre de 2021, 06:55 PM
@@ -90,18 +91,10 @@ Un problema que se presento fue la reproducción del audio por medio de una boci
 
 
 
-int periodFour[12] = {955, 902, 851, 804, 759, 716, 676, 638, 602, 568, 536, 506}; // T/2 in microsecs
-int periodFive[12] = {478, 451, 426, 402, 379, 358, 338, 319, 301, 285, 268, 253}; // T/2 in microsecs octave higher
-
-void playNote(int noteID, int count, int octave);
 void silence ();
 void playMarioSong();
 void playTaylorSong();
 void playFunkytownSong();
-void delay_us(int delay);
-void delay_ms(int delay);
-void selectNoteFour(int noteID);
-void selectNoteFive(int noteID);
 void playDO4();
 void playDOS4();
 void playRE4();
@@ -175,60 +168,8 @@ OSCCONbits.IRCF2=1;
     return;
 }
 
-void playNote(int noteID, int count, int octave){ //receives note, duration and octave
-    
-  
-    int periodUS;
-    
-   
-    
-    if (octave == 4)
-    periodUS = periodFour[noteID];
-    
-    else if (octave == 5)
-        periodUS = periodFive[noteID];
- 
-    int time = count * 500; //cada tiempo vale 500 ms (medio segundo)
-    
-    int loop = (time *1000)/(periodUS*2); //number of times the note is going to be repeated
-    
-   
-   // int i = loop;
-    
-    /*do{
-    //Test = 1; 
-    Speaker = 1;
-    delay_us(periodUS);
-    
-    Speaker = 0;
-    delay_us(periodUS);
-   
-    i--;
-    
-    }while(i>0);
-     */
-    /*
-    TMR0L = 3034;
-    TMR0H = (3034)>>8;
-    */
-    
-    switch(octave){
-        
-        case 4 : selectNoteFour(noteID);break;
-        case 5 : selectNoteFive(noteID);break;
-        default: break;
-    
-    }
-    
-    
-    __delay_ms(100);
-    
-}
-
 void silence (){
     
-   // int wait = count * 500; //número de silencios x duración de un tiempo
-
     __delay_ms(200);   //esperar
 }
 
@@ -289,106 +230,81 @@ La Sol ^Mi ^Sol
     playSOL4();
     playMI4();
     
-/*
-playNote(MI,1, 5);
-playNote(MI,1, 5);
-playNote(MI,1, 5);
-playNote(DO,1, 5);
 
-playNote(MI,1, 5);
-playNote(SOL,1, 5);
-silence(2);
-
- * 
-playNote(SOL,1, 4);
-playNote(DO,1, 5);
-playNote(SOL,1, 4);
-playNote(MI,1, 4);
-
- * 
-playNote(LA,1, 4);
-playNote(SI,1, 4);
-playNote(LAs,1, 4);
-playNote(LA,1, 4);
-
-playNote(SOL,1, 4);
-playNote(MI,1, 4);
-playNote(SOL,1, 4);
-playNote(LA,1, 5);
-
-playNote(FA,1, 5);
-playNote(SOL,1, 5);
-playNote(MI,1, 5);
-playNote(DO,1, 5);
-
-playNote(RE,1, 5);
-playNote(SI,1, 4);
-playNote(DO,1, 5);
-playNote(SOL,1, 4);
-
-playNote(DO,1, 5);
-playNote(SOL,1, 4);
-playNote(MI,1, 4);
-
- * 
- * 
-playNote(LA,1, 4);
-playNote(SI,1, 4);
-playNote(LAs,1, 4);
-playNote(LA,1, 4);
-
-playNote(SOL,1, 4);
-playNote(MI,1, 4);
-playNote(SOL,1, 4);
-playNote(LA,1, 5);
-
-playNote(FA,1, 5);
-playNote(SOL,1, 5);
-playNote(MI,1, 5);
-playNote(DO,1, 5);
-
-playNote(RE,1, 5);
-playNote(SI,1, 4);
-playNote(DO,1, 5);
-playNote(SOL,1, 4);
-*/   
 
 }
 
 void playTaylorSong(){
-    playLAS5();
-    playLAS5();
-    playLAS5();
-    playLAS5();
+    
+    playSI5();
+    playMI5();
+    silence();
     playSOL5();
-    playLAS5();
+    playFAS5();
+    playMI5();
+     silence();
+    playSI5();
+    playLA5();
+    silence();
+    playFAS5();
+    silence();
     silence();
     
-    playLAS5();
-    playLAS5();
-    playRE5();
-    playRE5();
-    playDO5();
-    playDO5();
-    
-    playDO5();
-    playDO5();
-    playDO5();
-    playDO5();
-    playDO5();
-    playSI5();
-    playSI5();
-    
-    playSI5();
-    playSI5();
-    playSI5();
-    playSI5();
-    playSI5();
+    playMI5();
+    silence();
     playSOL5();
+    playFAS5();
+    playRES5();
+    silence();
+    playMI5();
+    playSI4();
+    silence();
+    silence();
+    
+    playSI5();
+    playMI5();
+    silence();
     playSOL5();
-    playLAS5();
+    playFAS5();
+    playMI5();
+     silence();
+    playSI5();
+    playRE5();
+    silence();
+    playDOS5();
+    playDO5();
+    silence();
+    silence();
     
+    playSOLS4();
+    playDO5();
+    silence();
+    playSI4();
+    playLAS4();
+     silence();
+    playFAS4();
+     silence();
+    playSOL4();
+    playMI4();
+    silence();
+    silence();
     
+    playSOL4();
+    playSI4();
+    silence();
+    
+    playSOL4();
+    playSI4();
+    silence();
+    
+    playSOL4();
+    playDO5();
+    silence();
+    
+    playSI4();
+    playLAS4();
+    silence();
+    silence();
     
 }
 void playFunkytownSong(){
@@ -930,23 +846,4 @@ void playSI4(){
     INTCONbits.TMR0IF = 0;
       __delay_ms(100);
 
-}
-void delay_us(int delay) {
-   
-    while(delay--) {
-        __delay_us(1);
-    }
-}
-void delay_ms(int delay) {
-    while(delay--) {
-        __delay_ms(1);
-    }
-}
-
-void Mel_1(){
-    
-}
-
-void Mel_1(){
-    
 }
