@@ -42,11 +42,14 @@ Material de ayuda
 
 ### Preguntas
 1.  ¿Cómo se define la frecuencia base que genera el timer?
+Al igual que la práctica anterior utilizamos una formula y requerimos de las frecuencias de las notas musicales
 
 2.  ¿Cuántos timer hicieron falta para una buena reproducción de la melodía?
+Con uno solo vasto ya que utilizamos métodos para que fuese menos complejo.
 
 3.  Menciona algún otro problema presentado y la forma de solucionarlo.
 Un problema que se presento fue la reproducción del audio por medio de una bocina, la cual se descarto ya que utiliza demasiada corriente y pudo dañar el microcontrolador. Otra solución podría ser utilizar un amplificador.
+Otro problema presentado fue el tiempo de cada ciclo de reloj, solo era necesario corregir algunas frecuencias.
 
 ## Código
 ```/*
