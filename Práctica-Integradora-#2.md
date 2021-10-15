@@ -23,106 +23,889 @@ Evaluar los conocimientos adquiridos en las 3 prácticas previas
 ![](https://img.clasf.mx/2019/08/16/Buzzer-Buzer-Zumbador-Activo-5v-Sonido-Constante-Arduino-Pic-20190816024231.6096860015.jpg)
 
 ### Descripción
-Con ayuda de la práctica 4, se implementara un programa en el cual se podrán cambiar tres velocidades de reproducción de una melodía, esto deberá funcionar para 
+Con ayuda de la práctica 4, se implementara un programa en el cual se podrán cambiar tres velocidades de reproducción de una melodía, esto deberá funcionar para todas las melodías almacenadas.
 
 ### Funcionamiento
-El conteo iniciara en 3 minutos y hasta que no se presione el botón de iniciar o establecer no iniciara a contar. En caso de presionar el de iniciar el conteo, inicia y rectificara si se presiona algún botón(estos botones pueden ser el de pausa o volver a iniciar) y así hasta que acabe el conteo. En el caso de presionar el botón establecer va a ir cambiando en cuenta regresiva hasta que le presionemos el botón iniciar. Una ves iniciado se puede pausar o volver a empezar el conteo.
+Se colocarán los mismo tres push buttoms en la práctica 4 y las mismas melodías, lo implementado es que a partir de seleccionar la canción seleccionaremos la velocidad en que se reproducirá la melodía (normal, media o rápida).
 
 ### Preguntas
-1. ¿Cómo garantizas que los retardos son de aproximadamente 1 segundo?
-Lo comprobamos con un temporizador normal para ir comparando los resultados, así mismo realizamos las simulaciones correspondientes.
+1.  ¿Cómo se definen los elementos que determinan las 3 diferentes velocidades de reproducción de melodía?
+A partir de cambiar la velocidad del timer
 
-1. Presenta el diagrama de flujo del programa desarrollado
-
-[Diagrama de flujo](https://drive.google.com/file/d/1EnHOBnSToD3jp9r7Nb9gdD3YRkiY9fYA/view?usp=sharing)
+2.  Presenta el diagrama de flujo del programa desarrollado
 
 ## Código
 ```
-;*******Header Files***********
-list	    p=18f4550        ; list directive to define processor
-#include    "p18f4550.inc"
-
-;******Configuration Bits***********
-; PIC18F4550 Configuration Bit Settings
-
-; ASM source line config statements
-
-;#include "p18F4550.inc"
-
-; CONFIG1L
-  CONFIG  PLLDIV = 5            ; PLL Prescaler Selection bits (Divide by 5 (20 MHz oscillator input))
-  CONFIG  CPUDIV = OSC3_PLL4    ; System Clock Postscaler Selection bits ([Primary Oscillator Src: /3][96 MHz PLL Src: /4])
-  CONFIG  USBDIV = 2            ; USB Clock Selection bit (used in Full-Speed USB mode only; UCFG:FSEN = 1) (USB clock source comes from the 96 MHz PLL divided by 2)
-
-; CONFIG1H
-  CONFIG  FOSC = HSPLL_HS       ; Oscillator Selection bits (HS oscillator, PLL enabled (HSPLL))
-  CONFIG  FCMEN = OFF           ; Fail-Safe Clock Monitor Enable bit (Fail-Safe Clock Monitor disabled)
-  CONFIG  IESO = OFF            ; Internal/External Oscillator Switchover bit (Oscillator Switchover mode disabled)
-
-; CONFIG2L
-  CONFIG  PWRT = ON             ; Power-up Timer Enable bit (PWRT enabled)
-  CONFIG  BOR = OFF             ; Brown-out Reset Enable bits (Brown-out Reset disabled in hardware and software)
-  CONFIG  BORV = 3              ; Brown-out Reset Voltage bits (Minimum setting 2.05V)
-  CONFIG  VREGEN = OFF          ; USB Voltage Regulator Enable bit (USB voltage regulator disabled)
-
-; CONFIG2H
-  CONFIG  WDT = OFF             ; Watchdog Timer Enable bit (WDT disabled (control is placed on the SWDTEN bit))
-  CONFIG  WDTPS = 32768         ; Watchdog Timer Postscale Select bits (1:32768)
-
-; CONFIG3H
-  CONFIG  CCP2MX = OFF          ; CCP2 MUX bit (CCP2 input/output is multiplexed with RB3)
-  CONFIG  PBADEN = ON          ; PORTB A/D Enable bit (PORTB<4:0> pins are configured as digital I/O on Reset)
-  CONFIG  LPT1OSC = OFF         ; Low-Power Timer 1 Oscillator Enable bit (Timer1 configured for higher power operation)
-  CONFIG  MCLRE = ON            ; MCLR Pin Enable bit (MCLR pin enabled; RE3 input pin disabled)
-
-; CONFIG4L
-  CONFIG  STVREN = OFF          ; Stack Full/Underflow Reset Enable bit (Stack full/underflow will not cause Reset)
-  CONFIG  LVP = OFF             ; Single-Supply ICSP Enable bit (Single-Supply ICSP disabled)
-  CONFIG  ICPRT = OFF           ; Dedicated In-Circuit Debug/Programming Port (ICPORT) Enable bit (ICPORT disabled)
-  CONFIG  XINST = OFF           ; Extended Instruction Set Enable bit (Instruction set extension and Indexed Addressing mode disabled (Legacy mode))
-
-; CONFIG5L
-  CONFIG  CP0 = OFF             ; Code Protection bit (Block 0 (000800-001FFFh) is not code-protected)
-  CONFIG  CP1 = OFF             ; Code Protection bit (Block 1 (002000-003FFFh) is not code-protected)
-  CONFIG  CP2 = OFF             ; Code Protection bit (Block 2 (004000-005FFFh) is not code-protected)
-  CONFIG  CP3 = OFF             ; Code Protection bit (Block 3 (006000-007FFFh) is not code-protected)
-
-; CONFIG5H
-  CONFIG  CPB = OFF             ; Boot Block Code Protection bit (Boot block (000000-0007FFh) is not code-protected)
-  CONFIG  CPD = OFF             ; Data EEPROM Code Protection bit (Data EEPROM is not code-protected)
-
-; CONFIG6L
-  CONFIG  WRT0 = OFF            ; Write Protection bit (Block 0 (000800-001FFFh) is not write-protected)
-  CONFIG  WRT1 = OFF            ; Write Protection bit (Block 1 (002000-003FFFh) is not write-protected)
-  CONFIG  WRT2 = OFF            ; Write Protection bit (Block 2 (004000-005FFFh) is not write-protected)
-  CONFIG  WRT3 = OFF            ; Write Protection bit (Block 3 (006000-007FFFh) is not write-protected)
-
-; CONFIG6H
-  CONFIG  WRTC = OFF            ; Configuration Register Write Protection bit (Configuration registers (300000-3000FFh) are not write-protected)
-  CONFIG  WRTB = OFF            ; Boot Block Write Protection bit (Boot block (000000-0007FFh) is not write-protected)
-  CONFIG  WRTD = OFF            ; Data EEPROM Write Protection bit (Data EEPROM is not write-protected)
-
-; CONFIG7L
-  CONFIG  EBTR0 = OFF           ; Table Read Protection bit (Block 0 (000800-001FFFh) is not protected from table reads executed in other blocks)
-  CONFIG  EBTR1 = OFF           ; Table Read Protection bit (Block 1 (002000-003FFFh) is not protected from table reads executed in other blocks)
-  CONFIG  EBTR2 = OFF           ; Table Read Protection bit (Block 2 (004000-005FFFh) is not protected from table reads executed in other blocks)
-  CONFIG  EBTR3 = OFF           ; Table Read Protection bit (Block 3 (006000-007FFFh) is not protected from table reads executed in other blocks)
-
-; CONFIG7H
-  CONFIG  EBTRB = OFF           ; Boot Block Table Read Protection bit (Boot block (000000-0007FFh) is not protected from table reads executed in other blocks)
+/*
+ * File:   main.
+ * Author: laura
+ *
+ * Created on 6 de octubre de 2021, 06:55 PM
+ */
 
 
-;*****Variables Definition************
 
-SPEED			EQU	0x00
-MINS_LOOP		EQU	0x01
-DECS_LOOP		EQU	0x02
-DECS			EQU	0X03
-DELAY			EQU	0x04
-R2			EQU	0x05
-R1			EQU	0x06
-MINS_VAL		EQU     0x07
-PREVAL1			EQU	0x08
-DIEZ			EQU	0x09
-SEIS			EQU	0x0A
-PREVAL2 		EQU	0x0B
+#include <xc.h>
+#include <pic18f4550.h>
+#include <stdio.h>
+
+
+//#use delay(clock=4000000)
+
+#define DO  1
+#define DOs 2
+#define RE  3
+#define REs 4
+#define MI  5
+#define FA  6
+#define FAs 7
+#define SOL 8
+#define SOLs 9
+#define LA  10
+#define LAs 11
+#define SI  12
+
+
+
+#define Speaker LATB3  //Output for speaker 
+#define Test LATB4  //Output for speaker 
+#define _XTAL_FREQ 4000000  
+
+#define BTN1   PORTBbits.RB0
+#define BTN2   PORTBbits.RB1
+#define BTN3   PORTBbits.RB2  
+
+
+
+
+
+
+void silence ();
+void playMarioSong();
+void playTaylorSong();
+void playFunkytownSong();
+void playDO4();
+void playDOS4();
+void playRE4();
+void playRES4();
+void playMI4();
+void playFA4();
+void playFAS4();
+void playSOL4();
+void playSOLS4();
+void playLA4();
+void playLAS4();
+void playSI4();
+
+void playDO5();
+void playDOS5();
+void playRE5();
+void playRES5();
+void playMI5();
+void playFA5();
+void playFAS5();
+void playSOL5();
+void playSOLS5();
+void playLA5();
+void playLAS5();
+void playSI5();
+
+int setTimer = 3034;
+
+
+int speed2 = 0;
+int speed3 = 0;
+
+void main(void) {
+    
+    
+//Frecuencia 4MHz
+OSCCONbits.IRCF0=0;
+OSCCONbits.IRCF1=1;
+OSCCONbits.IRCF2=1;
+    
+//PORTB Digital
+    ADCON1bits.PCFG = 0xF;
+
+//Define I/O
+    TRISB = 0b00000111;
+    
+    INTCONbits.GIE = 0;
+
+    //Set conditions for timer0
+    T0CONbits.T0CS = 0;
+    T0CONbits.PSA = 0;
+    T0CONbits.T0PS = 0b001;
+    T0CONbits.T08BIT = 0;
+    
+    TMR0L = 3034;
+    TMR0H = (3034)>>8;
+    
+    T0CONbits.TMR0ON= 0; //TIMER0 OFF
+    
+    INTCONbits.TMR0IF = 0; //Interrupt flag cleared
+    INTCONbits.TMR0IE = 0;
+    INTCONbits.PEIE = 1;
+    INTCONbits.GIE = 1;
+    
+    
+    while(1){
+    if (BTN1 == 1){
+        while(BTN1==1);
+        setTimer = 3034;
+        playMarioSong();
+    }
+    else if  (BTN2 == 1){
+        while(BTN2==1);
+        setTimer = 3034;
+        playTaylorSong();
+    }
+    else if (BTN3 == 1){
+        while(BTN3==1);
+        setTimer = 3034;
+        playFunkytownSong();
+    }
+    
+    }
+    
+    return;
+}
+
+void silence (){
+     
+    if(speed2==1)
+    __delay_ms(100);   //esperar
+    else if (speed3==1)
+        __delay_ms(50);
+    else
+        __delay_ms(100);
+}
+
+void playMarioSong(){
+    
+    
+    /*
+^Mi ^Mi ^Mi ^Do 
+^Mi ^Sol 
+
+Sol ^Do Sol Mi
+La  Si  Sib La
+Sol ^Mi ^Sol ^La
+^Fa ^Sol ^Mi ^Do 
+
+^Re Si ^Do Sol 
+Mi La  Si  Sib  
+La Sol ^Mi ^Sol 
+^La ^Fa ^Sol ^Mi 
+^Do ^Re Si
+      */
+    playMI5();
+    playMI5();
+    playMI5();
+    playDO5();
+    
+    playMI5();
+    playSOL5();
+    silence();
+    silence();
+    
+    playSOL4();
+    playDO5();
+    playSOL4();
+    playMI4();
+    
+    playLA4();
+    playSI4();
+    playLAS4();
+    playLA4();
+    
+    playSOL4();
+    playMI4();
+    playSOL4();
+    playLA4();
+    
+    playFA5();
+    playSOL5();
+    playMI5();
+    playDO5();
+    
+    playRE5();
+    playSI4();
+    playDO5();
+    playSOL4();
+    
+    playDO5();
+    playSOL4();
+    playMI4();
+    
+
+
+}
+
+void playTaylorSong(){
+    
+    
+    
+    playSI5();
+    playMI5();
+    silence();
+    playSOL5();
+    playFAS5();
+    playMI5();
+     silence();
+    playSI5();
+    playLA5();
+    silence();
+    playFAS5();
+    silence();
+    silence();
+    
+    playMI5();
+    silence();
+    playSOL5();
+    playFAS5();
+    playRES5();
+    silence();
+    playMI5();
+    playSI4();
+    silence();
+    silence();
+    
+    playSI5();
+    playMI5();
+    silence();
+    playSOL5();
+    playFAS5();
+    playMI5();
+     silence();
+    playSI5();
+    playRE5();
+    silence();
+    playDOS5();
+    playDO5();
+    silence();
+    silence();
+    
+    playSOLS4();
+    playDO5();
+    silence();
+    playSI4();
+    playLAS4();
+     silence();
+    playFAS4();
+     silence();
+    playSOL4();
+    playMI4();
+    silence();
+    silence();
+    
+    playSOL4();
+    playSI4();
+    silence();
+    
+    playSOL4();
+    playSI4();
+    silence();
+    
+    playSOL4();
+    playDO5();
+    silence();
+    
+    playSI4();
+    playLAS4();
+    silence();
+    silence();
+    
+}
+void playFunkytownSong(){
+    
+    //
+    playDO5();
+    playDO5();
+    playLAS4();
+    playDO5();
+    
+    silence();
+    playSOL4();
+    silence();
+    playSOL4();
+    
+    playDO5();
+    playFA5();
+    playMI5(); 
+    playDO5();
+    
+    silence();
+    silence();
+    silence();
+    silence();
+    
+    //
+    playDO5();
+    playDO5();
+    playLAS4();
+    playDO5();
+    
+    silence();
+    playSOL4();
+    silence();
+    playSOL4();
+    
+    playDO5();
+    playFA5();
+    playMI5(); 
+    playDO5();
+    
+    silence();
+    silence();
+    silence();
+    silence();
+    
+    //
+    
+    playDO4();
+    playDO4();
+    playDO4();
+    playDO4();
+    
+    playMI4();
+    silence();
+    playMI4();
+    playMI4();
+    
+    playSOL4();
+    playSOL4();
+    
+    playMI5();
+    silence();
+    playRE5();
+    playDO5();
+    
+    silence();
+    silence();
+    
+    //
+    playDO5();
+    playDO5();
+    playLAS4();
+    playDO5();
+    
+    silence();
+    playSOL4();
+    silence();
+    playSOL4();
+    
+    playDO5();
+    playFA5();
+    playMI5(); 
+    playDO5();
+    
+    silence();
+    silence();
+    
+}
+
+void checkButtons(){
+   
+    if (BTN1 == 1){
+        while(BTN1==1);
+        setTimer = 3034;    //Lower values for timer0 means longer duration
+    }
+    else if (BTN2 == 1){
+        while(BTN2==1);
+        setTimer = 30034;   //Set timer0 to reduce duration
+        speed2=1;           //Activate flag for speed2
+        speed3=0;
+    }
+    else if (BTN3 == 1){
+        while(BTN3==1);
+        setTimer = 50034;   //Set timer0 to reduce duration
+        speed3=1;           //Activate flag for speed3
+        speed2=0;
+    }
+}
+
+
+void playDO5(){
+    
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(478);
+ 
+    Speaker = 0;
+    __delay_us(478);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playDOS5(){
+    
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(451);
+ 
+    Speaker = 0;
+    __delay_us(451);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playRE5(){
+    
+    checkButtons();
+    TMR0 = setTimer; 
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(426);
+ 
+    Speaker = 0;
+    __delay_us(426);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playRES5(){
+    
+    checkButtons();
+    TMR0 = setTimer;  
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(402);
+ 
+    Speaker = 0;
+    __delay_us(402);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playMI5(){
+
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(379);
+ 
+    
+    Speaker = 0;
+    __delay_us(379);
+
+    }
+ 
+    
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+
+void playFA5(){
+    
+    checkButtons();
+    TMR0 = setTimer; 
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(358);
+ 
+    Speaker = 0;
+    __delay_us(358);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playFAS5(){
+    
+    checkButtons();
+    TMR0 = setTimer;   
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(338);
+ 
+    Speaker = 0;
+    __delay_us(338);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+void playSOL5(){
+    
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(319);
+    Speaker = 0;
+    __delay_us(319);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+
+void playSOLS5(){
+
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(301);
+    Speaker = 0;
+    __delay_us(301);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+
+void playLA5(){
+
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(285);
+    Speaker = 0;
+    __delay_us(285);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+
+void playLAS5(){
+
+    checkButtons();
+    TMR0 = setTimer; 
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(268);
+    Speaker = 0;
+    __delay_us(268);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+void playSI5(){
+
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(253);
+    Speaker = 0;
+    __delay_us(253);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+
+void playDO4(){
+    
+    checkButtons();
+    TMR0 = setTimer;  
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(955);
+ 
+    Speaker = 0;
+    __delay_us(955);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playDOS4(){
+    
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(902);
+ 
+    Speaker = 0;
+    __delay_us(902);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playRE4(){
+    
+    checkButtons();
+    TMR0 = setTimer;   
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(851);
+ 
+    Speaker = 0;
+    __delay_us(851);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playRES4(){
+    
+    checkButtons();
+    TMR0 = setTimer;   
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(804);
+ 
+    Speaker = 0;
+    __delay_us(804);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playMI4(){
+
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(759);
+ 
+    
+    Speaker = 0;
+    __delay_us(759);
+
+    }
+
+    
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+
+void playFA4(){
+    
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(716);
+ 
+    Speaker = 0;
+    __delay_us(716);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+
+void playFAS4(){
+    
+    checkButtons();
+    TMR0 = setTimer;   
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(676);
+ 
+    Speaker = 0;
+    __delay_us(676);
+    }
+
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+    __delay_ms(100);
+}
+void playSOL4(){
+ 
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(638);
+    Speaker = 0;
+    __delay_us(638);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+
+void playSOLS4(){
+    
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(602);
+    Speaker = 0;
+    __delay_us(602);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+
+void playLA4(){
+
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(568);
+    Speaker = 0;
+    __delay_us(568);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+
+void playLAS4(){
+
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(536);
+    Speaker = 0;
+    __delay_us(536);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
+void playSI4(){
+
+    checkButtons();
+    TMR0 = setTimer;
+    
+    T0CONbits.TMR0ON= 1; //TIMER0 OFF
+    
+    while( INTCONbits.TMR0IF == 0){
+    Speaker = 1;
+    __delay_us(506);
+    Speaker = 0;
+    __delay_us(506);
+
+    }
+    T0CONbits.TMR0ON= 0;
+    INTCONbits.TMR0IF = 0;
+      __delay_ms(100);
+
+}
