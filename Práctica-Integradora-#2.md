@@ -7,6 +7,9 @@
 ## Objetivo
 Evaluar los conocimientos adquiridos en las 3 prácticas previas
 ### Diagrama y simulación
+
+[Simulación](https://youtu.be/7ItEndaT8h4)
+
 [Diagrama](https://drive.google.com/file/d/11ALy492hmqpfX4xXY56SX5xHCz4UtTKg/view?usp=sharing)
 
 ### Materiales
