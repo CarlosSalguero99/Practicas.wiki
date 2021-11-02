@@ -42,6 +42,7 @@ Esta práctica funcionará de la siguiente manera:
 1. ¿Cuál timer da servicio al PWM y cuál al ADC?
 
 El ADC es con el Timer 1 y el PWM es el timer 2
+
 2. ¿Cómo se da servicio de interrupción al PWM y al ADC?
 
 El ADC es un sistema de señal mixta (se procesan señales analógicas y digitales concurrentemente), cuyos componentes digitales requieren la presencia de una señal de reloj. Esta señal de reloj se puede derivar de la oscilador actualmente seleccionado del microcontrolador, FOSC, o desde un
@@ -55,6 +56,9 @@ ciclo produce una pequeña potencia y una gran El ciclo de trabajo produce una g
 
 3. Describa las ventajas y desventajas de atender al PWM y al ADC dentro del programa principal o una subrutina, en vez de un servicio de interrupción
 
+Primero que nada al tenerlos como interrupción el programa solo se encargaría de hacer esa interrupción y si queremos que el programa corra simultáneamente no serviría de mucho una interrupción.
+
+La desventaja es que nos consume más memoria y el programa puede verse lento.
 
 ### Código
 ```/*
