@@ -20,12 +20,42 @@ Aplicar los conocimientos para poder hacer uno de de ADC y PWM de Pic18F4550
 ![](https://http2.mlstatic.com/D_NQ_NP_941313-MLM31214753494_062019-O.jpg)
 
 * Potenciometro
+
+![](https://avelectronics.cc/wp-content/uploads/2018/09/POTENCIOMETRO.jpg)
+
 * LCD 16x4
+
+![](https://microjpm.com/_files/system_preview_detail_200006010-40eda41e70/AD28786%20uJPM.jpg)
+
 * Led
 
-### Desarrollo
+![](https://www.steren.com.mx/media/catalog/product/cache/b69086f136192bea7a4d681a8eaf533d/L/E/LED-de-5-mm.-color-rojo.-con-parpadeo-intermitente_x1.jpg)
 
-### 
+### Desarrollo
+La pr ́actica deber ́a funcionar de la siguiente manera: a. Al girar la perilla del potenci ́ometro, se modificar ́a
+el potencial que entrega a la terminal del ADC del PIC.
+b. El potencial es convertido en un c ́odigo de 0 a 1023. El valor que se ha tomado del potenci ́ometro, es
+mostrado en el LCD.
+c. El c ́odigo se emplea para controlar el ciclo de trabajo de una salida PWM a 10KHz, en la que se conecta
+un led.
+d. Se debe de observar como la intensidad del led var ́ıa de acuerdo al ciclo de trabajo de la se ̃nal PWM.
+
+
+### Preguntas y Resultados
+1. ¿Cuál timer da servicio al PWM y cuál al ADC?
+El ADC es con el Timer 1 y el PWM es el timer 2
+2. ¿Cómo se da servicio de interrupción al PWM y al ADC?
+El ADC es un sistema de señal mixta (se procesan señales analógicas y digitales concurrentemente), cuyos componentes digitales requieren la presencia de una señal de reloj. Esta señal de reloj se puede derivar de la oscilador actualmente seleccionado del microcontrolador, FOSC, o desde un
+oscilador interno dedicado, FRC. los frecuencia de reloj máxima admitida por el ADC es 1,43 MHz.
+
+La señal PWM es una señal digital periódica, señal con dos estados: alto (VDD) y bajo (VSS). La señal se caracteriza por
+su período y ciclo de trabajo. Normalmente, un La señal PWM se utiliza para controlar la potencia
+entregado a una carga de CC (corriente continua). Las cargas de CC solo admiten un voltaje constante.
+La potencia entregada a la carga es proporcional a la tensión media del señal en un período. De esta manera, un pequeño deber
+ciclo produce una pequeña potencia y una gran El ciclo de trabajo produce una gran potencia. 
+
+3. Describa las ventajas y desventajas de atender al PWM y al ADC dentro del programa principal o una subrutina, en vez de un servicio de interrupción
+
 
 ### Código
 ```/*
