@@ -10,6 +10,7 @@ Aplicar los conocimientos para poder hacer uno de de ADC y PWM de Pic18F4550
 
 ### Simulación y Diagrama
 https://youtu.be/QpVTZGynDMI
+https://drive.google.com/file/d/1ubVkNy9b3DbGlAZgrOpd8S2NFFZg2ODF/view?usp=sharing
 
 ### Materiales
 * Protoboard
