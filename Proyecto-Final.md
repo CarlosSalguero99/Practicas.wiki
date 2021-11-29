@@ -9,16 +9,13 @@ Evaluar los conocimientos aprendidos a lo largo del curso implementando la prác
 
 ### Diagrama y simulación
 
-[Simulación](https://youtu.be/7ItEndaT8h4)
-
-[Diagrama](https://drive.google.com/file/d/11ALy492hmqpfX4xXY56SX5xHCz4UtTKg/view?usp=sharing)
 
 ### Materiales
 * Protoboard
 
 ![](https://cdn.shopify.com/s/files/1/1040/8806/products/photo_OS-00008_Proto_Grande_Blanca_10_512x512.png?v=1600808942)
 
-* PIC18F4550
+* 2 PIC18F4550
 
 ![](https://http2.mlstatic.com/D_NQ_NP_941313-MLM31214753494_062019-O.jpg)
 
@@ -26,8 +23,17 @@ Evaluar los conocimientos aprendidos a lo largo del curso implementando la prác
 
 ![](https://img.clasf.mx/2019/08/16/Buzzer-Buzer-Zumbador-Activo-5v-Sonido-Constante-Arduino-Pic-20190816024231.6096860015.jpg)
 
+* Potenciómetro
+
+![](https://cdn.shopify.com/s/files/1/1040/8806/products/photo_OS-10710_Potenciometro10K_01_700x700.png?v=1598042025)
+
+* LCD 16*4
+
+![](https://www.buydisplay.com/media/catalog/product/cache/ad25f046a0640d3bd7ee991b8d90744c/d/i/dispaly_16x4_lcd_module_character_hd44780_datasheet_pdf_black_on_yg_1.jpg)
+
 ### Descripción
-Con ayuda de la práctica 4, se implementara un programa en el cual se podrán cambiar tres velocidades de reproducción de una melodía, esto deberá funcionar para todas las melodías almacenadas.
+Se dise ̃nar ́a un juego en el que a trav ́es de un potenci ́ometro se controla la posici ́on de un objeto. El usuario lo puede mover entre las dos l ́ıneas y el objetivo ser ́a interactuar con el escenario propuesto. A continuaci ́on se presentan algunos ejemplos:
+### Condiciones
 
 ### Funcionamiento
 Se colocarán los mismo tres push buttoms en la práctica 4 y las mismas melodías, lo implementado es que a partir de seleccionar la canción seleccionaremos la velocidad en que se reproducirá la melodía (normal, media o rápida).
