@@ -32,10 +32,18 @@ Evaluar los conocimientos aprendidos a lo largo del curso implementando la prác
 ![](https://www.buydisplay.com/media/catalog/product/cache/ad25f046a0640d3bd7ee991b8d90744c/d/i/dispaly_16x4_lcd_module_character_hd44780_datasheet_pdf_black_on_yg_1.jpg)
 
 ### Descripción
-Se dise ̃nar ́a un juego en el que a trav ́es de un potenci ́ometro se controla la posici ́on de un objeto. El usuario lo puede mover entre las dos l ́ıneas y el objetivo ser ́a interactuar con el escenario propuesto. A continuaci ́on se presentan algunos ejemplos:
-### Condiciones
+Se diseñará un juego en el cual por medio de un potenciómetro se podrá controlar la posición de un objeto en el LDC. El usuario deberá moverse entre las líneas e interactuar con el escenario propuesto.
 
-### Funcionamiento
+### Condiciones
+* l juego se mantendrá en función por 1 minuto y 30 segundos.
+* Por cada segundo que transcurra del juego, el usuario gana 1 punto. En caso de caer en un obstáculo se le resta 1 punto, por cada 15 segundos de juego, el movimiento del escenario incrementa su velocidad. 
+* De igual forma, el factor multiplicativo de velocidad se usa para definir los puntos al jugador. Por ejemplo, para el tiempo de juego entre 15 y 29 segundos, los puntos al jugador por cada segundo son +2 y al caer en un obstáculo son -2; del tiempo entre los 30 y 44 segundos, los puntos por cada segundo de juego son +3 y al caer en un obstáculo son -3 y as ́ı sucesivamente.
+* Los puntos que va acumulando el jugador se muestran en la pantalla LCD y se mostrar ́a en la extrema derecha inferior, el puntaje m ́as alto obtenido.
+* El potenciómetro para la manipulación del objeto en el juego, debe de ser capaz de girar los 270°
+* Al momento de comenzar el juego se reproduce una melodía. De igual manera que la velocidad del escenario, el factor multiplicativo de la tabla 1 se emplea para la velocidad de reproducción de la melodía.
+
+
+### Funcionamiento del juego
 Se colocarán los mismo tres push buttoms en la práctica 4 y las mismas melodías, lo implementado es que a partir de seleccionar la canción seleccionaremos la velocidad en que se reproducirá la melodía (normal, media o rápida).
 
 ### Preguntas
