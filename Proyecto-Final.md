@@ -9,6 +9,7 @@ Evaluar los conocimientos aprendidos a lo largo del curso implementando la prác
 
 ### Diagrama y simulación
 
+![Diagrama](https://drive.google.com/file/d/1JaB0Y39BKYjvZPsd5LEauAb8Bu5IxsPW/view?usp=sharing)
 
 ### Materiales
 * Protoboard
